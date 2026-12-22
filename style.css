@@ -1,13 +1,35 @@
-:root { color-scheme: light dark; --accent: #0F766E; }
-@media (prefers-color-scheme: dark) { :root { --accent: #2DD4BF; } }
+@font-face { font-family: Vazirmatn; font-weight: 300; font-display: swap; src: url(fonts/Vazirmatn-Light.woff2) format("woff2"); }
+@font-face { font-family: Vazirmatn; font-weight: 400; font-display: swap; src: url(fonts/Vazirmatn-Regular.woff2) format("woff2"); }
+@font-face { font-family: Vazirmatn; font-weight: 500; font-display: swap; src: url(fonts/Vazirmatn-Medium.woff2) format("woff2"); }
+:root {
+  color-scheme: light dark;
+  --ground: #EDF3F2; --ink: #0E2B31; --soft: #47616A; --deep: #0C5561; --line: #0E2B311F; --sand: #A9BDB7;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ground: #07171B; --ink: #E2EDED; --soft: #9FB6BA; --deep: #7FD0D2; --line: #E2EDED24; --sand: #1D4A50; }
+}
+* { box-sizing: border-box; }
 body {
   margin: 0;
-  font: 17px/1.6 -apple-system, "SF Arabic", "Segoe UI", Tahoma, sans-serif;
-  letter-spacing: normal;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.75 Vazirmatn, "SF Arabic", -apple-system, "Segoe UI", Tahoma, sans-serif;
 }
-main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-h1 { color: var(--accent); line-height: 1.4; }
-h2 { margin-top: 28px; line-height: 1.4; }
-a { color: var(--accent); }
-.muted { opacity: 0.7; font-size: 15px; }
-hr { margin: 48px 0; border: none; border-top: 1px solid rgba(127, 127, 127, 0.3); }
+/* The app's water and shore, still. */
+.water {
+  height: 168px;
+  background: linear-gradient(#0C5561, #2F7F88 62%, var(--sand) 90%, var(--ground));
+}
+main { max-width: 680px; margin: 0 auto; padding: 24px 24px 72px; }
+h1 { margin: 0 0 8px; font-size: 40px; font-weight: 300; line-height: 1.4; }
+h2 { margin: 36px 0 4px; font-size: 20px; font-weight: 500; line-height: 1.5; }
+p, ol, ul { margin: 8px 0; }
+li { margin: 6px 0; }
+a { color: var(--deep); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--deep); outline-offset: 3px; border-radius: 4px; }
+nav { display: flex; gap: 24px; margin-bottom: 32px; }
+nav a { padding: 10px 0; }
+.muted { color: var(--soft); font-size: 15px; }
+hr { margin: 56px 0; border: 0; border-top: 1px solid var(--line); }
+ol { list-style-type: decimal; }
+[lang="ar"] ol { list-style-type: arabic-indic; }
